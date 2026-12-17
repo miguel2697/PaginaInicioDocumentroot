@@ -1,40 +1,89 @@
 <?php
-$lenguajes=[
-        "PHP" => 1995,
-    "Java" => 1995,
-    "Python" => 1991,
-    "JavaScript" => 1995,
-    "C" => 1972,
-    "Koitlin" => 2011,
+$lenguajes = [
+        "PHP" => [
+                "Year" => 1995,
+                "descripcion" => "Desarrollo web en el servidor",
+                "imagen" => "img/php.svg",
+                "web" => "https://www.php.net"
+        ], "Java" => [
+                "Year" => 1995,
+                "descripcion" => "Aplicaciones multiplataforma",
+                "imagen" => "img/java.svg",
+                "web" => "https://www.java.com"
+        ],
+
+        "Python" => [
+                "Year" => 1991,
+                "descripcion" => "Inteligencia artificial y automatización",
+                "imagen" => "img/python.svg",
+                "web" => "https://www.python.org"
+        ],
+
+        "JavaScript" => [
+                "Year" => 1995,
+                "descripcion" => "Aplicaciones web interactivas",
+                "imagen" => "img/javascript.svg",
+                "web" => "https://developer.mozilla.org/es/docs/Web/JavaScript"
+        ],
+
+        "C" => [
+                "Year" => 1972,
+                "descripcion" => "Programación de sistemas",
+                "imagen" => "img/c.svg",
+                "web" => "https://www.open-std.org/jtc1/sc22/wg14/"
+        ],
+
+        "Kotlin" => [
+                "Year" => 2011,
+                "descripcion" => "Aplicaciones Android y multiplataforma",
+                "imagen" => "img/kotlin.svg",
+                "web" => "https://kotlinlang.org"
+        ]
 
 ];
 
-$numeroLenguajes=count($lenguajes);
+$numeroLenguajes = count($lenguajes);
 
-$tarjeta="";
-$year_actual=date("Y");
+$tarjeta = "";
 
-foreach ($lenguajes as $position => $year) {
-    $diff= $year_actual - $year;
-    $tarjeta.=<<<HTML
 
-   
+foreach ($lenguajes as $n_lang => $lenguaje) {
+    $tarjeta .= <<<HTML
 
-<div class="col-4">
-            <div class="card">
-                <div class="card-body text-center">
-                    <div class="display-6 text-primary">&lt;/&gt;</div>
-                    <h3 class="card-title">$position</h3>
-                    <p class="card-text text-secondary"> año de lanzamiento: $year</p>
-                    <p class="card-text text-secondary"> años desde lanzamiento: $diff</p>
-                </div>
-            </div>
-        </div>   
+  <div class="col-4">
+    <div class="card h-100">
+
+        <img src="{$lenguaje["imagen"]}"
+             alt="PHP"
+             class="card-img-top w-25 mx-auto mt-3">
+
+        <div class="card-body text-center d-flex flex-column">
+
+            <h3 class="card-title">$n_lang</h3>
+
+            <p class="card-text text-secondary">
+                {$lenguaje["Year"]}
+            </p>
+
+            <p class="card-text">
+                {$lenguaje["descripcion"]}
+            </p>
+
+            <a href="{$lenguaje["web"]}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary mt-auto">
+                Ir a web
+            </a>
+
+        </div>
+    </div>
+    </div>
 
 HTML;
 
-}
 
+}
 
 
 ?>
@@ -58,12 +107,12 @@ HTML;
 
     <h1>Lenguajes de programación</h1>
 
-    <p>Tenemos <?=$numeroLenguajes?> lenguajes en nuestro catálogo.</p>
+    <p>Tenemos <?= $numeroLenguajes ?> lenguajes en nuestro catálogo.</p>
 
     <hr>
 
     <div class="row g-3">
-    <?=$tarjeta?>
+        <?= $tarjeta ?>
 
     </div>
 
