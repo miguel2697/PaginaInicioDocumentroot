@@ -41,16 +41,15 @@ foreach ($ficheros as $fichero) {
             $color = "primary";
             $icon = "<img src='img/php.svg' alt='php'/>";
             $tipo = "Fichero PHP";
-            $link = "$dirBase";
+            $link = "/$fichero";
             break;
         default:
-            echo "<h1>$fichero!!!!!</h1>";
             continue 2;
     }
 
     if ($link != "")
         $ref = <<<HTML
-                <a href=$link'
+                <a href="$link"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn-$color mt-auto">
